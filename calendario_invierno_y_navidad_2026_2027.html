@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario Diciembre 2026 · Enero 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos personalizados para sutiles brillos, transiciones y modo impresión */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.35), 0 0 20px rgba(56, 189, 248, 0.25); }
+            50% { box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15), 0 0 28px rgba(56, 189, 248, 0.45); }
+        }
+        .today-glow {
+            animation: pulseGlow 3.2s infinite ease-in-out;
+        }
+        .day-card {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .day-card:hover {
+            transform: translateY(-3px);
+        }
+        /* Scrollbar sutil */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 9999px;
+        }
+        /* Reglas para impresión limpia */
+        @media print {
+            #snowCanvas, .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #0f172a !important; }
+            .day-card { break-inside: avoid; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased transition-colors duration-300 bg-gradient-to-br from-[#f8f6f2] via-[#f1f5f9] to-[#e2e8f0] text-slate-900 dark:from-[#060b16] dark:via-[#0b1326] dark:to-[#111c36] dark:text-slate-100 relative overflow-x-hidden">
+
+    <!-- Canvas de copos de nieve muy sutiles -->
+    <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-60 dark:opacity-75"></canvas>
+
+    <!-- Contenedor principal -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+        <!-- Cabecera -->
+        <header class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8 pb-6 border-b border-slate-300/60 dark:border-slate-700/60">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase mb-3 bg-sky-100 text-sky-800 border border-sky-200 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-800/60">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span>
+                    Edición Especial · Invierno 2026–2027
+                </div>
+                <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+                    Diciembre <span class="text-amber-600 dark:text-amber-400">2026</span> &amp; Enero <span class="text-sky-600 dark:text-sky-400">2027</span>
+                </h1>
+                <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
+                    Las dos últimas semanas de diciembre y la primera semana completa de enero. Haz clic en cualquier día para añadir o consultar tus notas y recordatorios.
+                </p>
+            </div>
+
+            <!-- Controles (Tema, Imprimir) -->
+            <div class="flex flex-wrap items-center gap-3 no-print">
+                <button id="themeToggle" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/80 hover:bg-white text-slate-700 border border-slate-300/80 shadow-sm dark:bg-slate-800/80 dark:hover:bg-slate-700/90 dark:text-slate-100 dark:border-slate-700 transition-all cursor-pointer" aria-label="Alternar tema claro u oscuro">
+                    <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span id="themeText">Modo claro</span>
+                </button>
+
+                <button onclick="window.print()" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/80 hover:bg-white text-slate-700 border border-slate-300/80 shadow-sm dark:bg-slate-800/80 dark:hover:bg-slate-700/90 dark:text-slate-100 dark:border-slate-700 transition-all cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    Imprimir
+                </button>
+            </div>
+        </header>
+
+        <!-- Leyenda sutil -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <div class="flex flex-wrap items-center gap-4">
+                <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-400 ring-2 ring-sky-400/30"></span> Hoy (22 dic)
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Festivo nacional
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Víspera / Celebración
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Con nota guardada
+                </span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="px-2.5 py-1 rounded-md bg-amber-100/80 text-amber-800 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/50">Dic 2026</span>
+                <span class="px-2.5 py-1 rounded-md bg-sky-100/80 text-sky-800 border border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/50">Ene 2027</span>
+            </div>
+        </div>
+
+        <!-- Cabecera de días de la semana (solo visible en escritorio) -->
+        <div class="hidden lg:grid grid-cols-7 gap-3.5 mb-2 px-1 text-center text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            <div>Lunes</div>
+            <div>Martes</div>
+            <div>Miércoles</div>
+            <div>Jueves</div>
+            <div>Viernes</div>
+            <div class="text-slate-600 dark:text-slate-300">Sábado</div>
+            <div class="text-rose-600 dark:text-rose-400">Domingo</div>
+        </div>
+
+        <!-- Contenedor dinámico de las 3 semanas -->
+        <main id="calendarContainer" class="space-y-8"></main>
+
+        <!-- Pie de página -->
+        <footer class="mt-10 pt-6 border-t border-slate-300/50 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <span>Calendario en formato español (Lunes a Domingo) · Datos locales guardados en tu navegador</span>
+            <span id="notesSummary">0 días con recordatorios</span>
+        </footer>
+    </div>
+
+    <!-- Modal para añadir / editar notas -->
+    <div id="noteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm no-print">
+        <div id="noteModalCard" class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-6 transform transition-all">
+            <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                    <span id="modalBadge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1.5 bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"></span>
+                    <h3 id="modalTitle" class="font-serif text-2xl font-bold text-slate-900 dark:text-white"></h3>
+                </div>
+                <button id="closeModalBtn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-white dark:hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Cerrar">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="modalHolidayInfo" class="hidden mb-4 p-3 rounded-xl text-sm font-medium bg-amber-50 text-amber-900 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-200 dark:border-amber-800/50"></div>
+
+            <label for="noteInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                Nota o recordatorio personal
+            </label>
+            <textarea id="noteInput" rows="4" placeholder="Escribe aquí tus planes, cenas, regalos o tareas para este día..." class="w-full rounded-xl p-3.5 text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent resize-none"></textarea>
+
+            <div class="flex items-center justify-between gap-3 mt-5">
+                <button id="deleteNoteBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/50 transition-colors cursor-pointer hidden">
+                    Eliminar nota
+                </button>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button id="cancelModalBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button id="saveNoteBtn" type="button" class="px-5 py-2 rounded-xl text-sm font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-md shadow-sky-600/20 transition-all cursor-pointer">
+                        Guardar nota
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Clave de almacenamiento local para las notas
+        const STORAGE_KEY = 'calendario_navidad_2026_2027_notas';
+
+        // Datos verificados de las 3 semanas (Lunes a Domingo)
+        const weeksData = [
+            {
+                id: 'semana-52',
+                label: 'Semana 52 · Dic 2026',
+                subtitle: 'Penúltima semana de diciembre',
+                accent: 'amber',
+                days: [
+                    { id: '2026-12-21', num: 21, weekday: 'Lunes', shortDay: 'Lun', month: 'Dic', year: 2026 },
+                    { id: '2026-12-22', num: 22, weekday: 'Martes', shortDay: 'Mar', month: 'Dic', year: 2026, isToday: true },
+                    { id: '2026-12-23', num: 23, weekday: 'Miércoles', shortDay: 'Mié', month: 'Dic', year: 2026 },
+                    { id: '2026-12-24', num: 24, weekday: 'Jueves', shortDay: 'Jue', month: 'Dic', year: 2026, special: 'Nochebuena', specialType: 'eve', icon: '✨' },
+                    { id: '2026-12-25', num: 25, weekday: 'Viernes', shortDay: 'Vie', month: 'Dic', year: 2026, special: 'Navidad', specialType: 'holiday', icon: '🎄' },
+                    { id: '2026-12-26', num: 26, weekday: 'Sábado', shortDay: 'Sáb', month: 'Dic', year: 2026, isWeekend: true },
+                    { id: '2026-12-27', num: 27, weekday: 'Domingo', shortDay: 'Dom', month: 'Dic', year: 2026, isWeekend: true }
+                ]
+            },
+            {
+                id: 'semana-53',
+                label: 'Semana 53 · Cambio de Año',
+                subtitle: 'Última semana de diciembre y entrada a 2027',
+                accent: 'mixed',
+                days: [
+                    { id: '2026-12-28', num: 28, weekday: 'Lunes', shortDay: 'Lun', month: 'Dic', year: 2026 },
+                    { id: '2026-12-29', num: 29, weekday: 'Martes', shortDay: 'Mar', month: 'Dic', year: 2026 },
+                    { id: '2026-12-30', num: 30, weekday: 'Miércoles', shortDay: 'Mié', month: 'Dic', year: 2026 },
+                    { id: '2026-12-31', num: 31, weekday: 'Jueves', shortDay: 'Jue', month: 'Dic', year: 2026, special: 'Nochevieja', specialType: 'eve', icon: '🥂' },
+                    { id: '2027-01-01', num: 1, weekday: 'Viernes', shortDay: 'Vie', month: 'Ene', year: 2027, special: 'Año Nuevo', specialType: 'holiday', isNewYear: true, icon: '🎆' },
+                    { id: '2027-01-02', num: 2, weekday: 'Sábado', shortDay: 'Sáb', month: 'Ene', year: 2027, isWeekend: true },
+                    { id: '2027-01-03', num: 3, weekday: 'Domingo', shortDay: 'Dom', month: 'Ene', year: 2027, isWeekend: true }
+                ]
+            },
+            {
+                id: 'semana-1',
+                label: 'Semana 1 · Ene 2027',
+                subtitle: 'Primera semana completa de enero',
+                accent: 'sky',
+                days: [
+                    { id: '2027-01-04', num: 4, weekday: 'Lunes', shortDay: 'Lun', month: 'Ene', year: 2027 },
+                    { id: '2027-01-05', num: 5, weekday: 'Martes', shortDay: 'Mar', month: 'Ene', year: 2027, special: 'Noche de Reyes', specialType: 'eve', icon: '⭐' },
+                    { id: '2027-01-06', num: 6, weekday: 'Miércoles', shortDay: 'Mié', month: 'Ene', year: 2027, special: 'Día de Reyes', specialType: 'holiday', icon: '👑' },
+                    { id: '2027-01-07', num: 7, weekday: 'Jueves', shortDay: 'Jue', month: 'Ene', year: 2027 },
+                    { id: '2027-01-08', num: 8, weekday: 'Viernes', shortDay: 'Vie', month: 'Ene', year: 2027 },
+                    { id: '2027-01-09', num: 9, weekday: 'Sábado', shortDay: 'Sáb', month: 'Ene', year: 2027, isWeekend: true },
+                    { id: '2027-01-10', num: 10, weekday: 'Domingo', shortDay: 'Dom', month: 'Ene', year: 2027, isWeekend: true }
+                ]
+            }
+        ];
+
+        // Cargar y guardar notas en localStorage
+        function loadNotes() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveNotes(notes) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+            } catch (e) {
+                console.error('No se pudieron guardar las notas:', e);
+            }
+        }
+
+        let notes = loadNotes();
+        let activeDay = null;
+
+        // Renderizar el calendario
+        function renderCalendar() {
+            const container = document.getElementById('calendarContainer');
+            container.innerHTML = '';
+
+            let totalNotes = 0;
+
+            weeksData.forEach(week => {
+                const section = document.createElement('section');
+                section.className = 'space-y-3';
+
+                // Etiqueta de la semana
+                const headerColor = week.accent === 'amber'
+                    ? 'bg-amber-500'
+                    : week.accent === 'sky'
+                        ? 'bg-sky-500'
+                        : 'bg-gradient-to-r from-amber-500 to-sky-500';
+
+                const header = document.createElement('div');
+                header.className = 'flex flex-wrap items-center justify-between gap-2 px-1';
+                header.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full ${headerColor}"></span>
+                        <h2 class="text-sm sm:text-base font-bold tracking-tight text-slate-800 dark:text-slate-100">${week.label}</h2>
+                    </div>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">${week.subtitle}</span>
+                `;
+                section.appendChild(header);
+
+                // Grid de 7 días
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3.5';
+
+                week.days.forEach(day => {
+                    const hasNote = Boolean(notes[day.id] && notes[day.id].trim().length > 0);
+                    if (hasNote) totalNotes++;
+
+                    const isJan = day.year === 2027;
+
+                    // Clases base adaptadas al mes (dic cálido / ene azul hielo) y estado
+                    let cardClasses = 'day-card group relative flex flex-col justify-between min-h-[140px] sm:min-h-[160px] p-4 rounded-2xl border backdrop-blur-md text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500 ';
+
+                    if (day.isToday) {
+                        cardClasses += 'today-glow bg-sky-50/90 dark:bg-sky-950/55 border-sky-400 dark:border-sky-400/90 ring-1 ring-sky-400/40 ';
+                    } else if (day.isNewYear) {
+                        cardClasses += 'bg-gradient-to-br from-rose-50/90 via-white/85 to-sky-100/90 dark:from-rose-950/45 dark:via-slate-900/80 dark:to-sky-950/60 border-sky-400/70 dark:border-sky-500/60 shadow-lg ';
+                    } else if (day.specialType === 'holiday') {
+                        cardClasses += 'bg-rose-50/85 dark:bg-rose-950/30 border-rose-300/80 dark:border-rose-700/60 hover:border-rose-400 ';
+                    } else if (day.specialType === 'eve') {
+                        cardClasses += 'bg-amber-50/85 dark:bg-amber-950/25 border-amber-300/80 dark:border-amber-700/50 hover:border-amber-400 ';
+                    } else if (isJan) {
+                        cardClasses += 'bg-sky-50/60 dark:bg-slate-900/65 border-sky-200/70 dark:border-sky-900/60 hover:border-sky-400/70 dark:hover:border-sky-500/60 ';
+                    } else {
+                        cardClasses += 'bg-white/80 dark:bg-slate-900/70 border-slate-200/90 dark:border-slate-700/60 hover:border-amber-400/70 dark:hover:border-amber-500/50 ';
+                    }
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = cardClasses;
+                    btn.addEventListener('click', () => openModal(day));
+
+                    // Insignia superior (HOY, Año Nuevo o Mes)
+                    let topBadge = '';
+                    if (day.isToday) {
+                        topBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-sky-500 text-white shadow-sm">HOY</span>`;
+                    } else if (day.isNewYear) {
+                        topBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-gradient-to-r from-sky-500 to-indigo-500 text-white shadow-sm">2027</span>`;
+                    } else {
+                        const monthBadgeClass = isJan
+                            ? 'text-sky-700 bg-sky-100/80 dark:text-sky-300 dark:bg-sky-950/70'
+                            : 'text-amber-700 bg-amber-100/80 dark:text-amber-300 dark:bg-amber-950/60';
+                        topBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${monthBadgeClass}">${day.month}</span>`;
+                    }
+
+                    // Etiqueta del día especial
+                    let specialHtml = '';
+                    if (day.special) {
+                        const sClass = day.specialType === 'holiday'
+                            ? 'bg-rose-100 text-rose-800 border-rose-200 dark:bg-rose-900/50 dark:text-rose-200 dark:border-rose-700/50'
+                            : 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-900/40 dark:text-amber-200 dark:border-amber-700/40';
+                        specialHtml = `
+                            <div class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${sClass}">
+                                <span>${day.icon || ''}</span>
+                                <span>${day.special}</span>
+                            </div>
+                        `;
+                    }
+
+                    // Indicador y vista previa de nota
+                    let noteHtml = '';
+                    if (hasNote) {
+                        const preview = notes[day.id].trim();
+                        noteHtml = `
+                            <div class="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-700/60 w-full">
+                                <div class="flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                                    <span class="truncate">${escapeHtml(preview)}</span>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        noteHtml = `
+                            <div class="mt-3 pt-2 text-[11px] text-slate-400 dark:text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                                + Añadir nota
+                            </div>
+                        `;
+                    }
+
+                    const numberColor = day.specialType === 'holiday'
+                        ? 'text-rose-600 dark:text-rose-400'
+                        : day.isToday
+                            ? 'text-sky-600 dark:text-sky-300'
+                            : 'text-slate-900 dark:text-white';
+
+                    btn.innerHTML = `
+                        <div class="w-full">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">${day.shortDay}</span>
+                                ${topBadge}
+                            </div>
+                            <div class="mt-2 flex items-baseline gap-1.5">
+                                <span class="text-3xl sm:text-4xl font-extrabold tracking-tight ${numberColor}">${day.num}</span>
+                                <span class="text-xs font-medium text-slate-400 dark:text-slate-500 lg:hidden">${day.weekday}</span>
+                            </div>
+                            ${specialHtml}
+                        </div>
+                        ${noteHtml}
+                    `;
+
+                    grid.appendChild(btn);
+                });
+
+                section.appendChild(grid);
+                container.appendChild(section);
+            });
+
+            document.getElementById('notesSummary').textContent =
+                totalNotes === 1 ? '1 día con recordatorio' : `${totalNotes} días con recordatorios`;
+        }
+
+        // Escape básico para evitar inyección HTML en notas
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Lógica del Modal
+        const modal = document.getElementById('noteModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBadge = document.getElementById('modalBadge');
+        const modalHolidayInfo = document.getElementById('modalHolidayInfo');
+        const noteInput = document.getElementById('noteInput');
+        const deleteNoteBtn = document.getElementById('deleteNoteBtn');
+
+        function openModal(day) {
+            activeDay = day;
+            modalBadge.textContent = day.isToday ? 'Hoy' : `${day.month} ${day.year}`;
+            modalTitle.textContent = `${day.weekday} ${day.num} de ${day.month === 'Dic' ? 'diciembre' : 'enero'} de ${day.year}`;
+
+            if (day.special) {
+                modalHolidayInfo.classList.remove('hidden');
+                modalHolidayInfo.textContent = `${day.icon || '✨'} ${day.special}${day.specialType === 'holiday' ? ' · Día festivo' : ' · Celebración especial'}`;
+            } else {
+                modalHolidayInfo.classList.add('hidden');
+            }
+
+            const existingNote = notes[day.id] || '';
+            noteInput.value = existingNote;
+            if (existingNote.trim()) {
+                deleteNoteBtn.classList.remove('hidden');
+            } else {
+                deleteNoteBtn.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => noteInput.focus(), 50);
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeDay = null;
+        }
+
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+        });
+
+        document.getElementById('saveNoteBtn').addEventListener('click', () => {
+            if (!activeDay) return;
+            const value = noteInput.value.trim();
+            if (value) {
+                notes[activeDay.id] = value;
+            } else {
+                delete notes[activeDay.id];
+            }
+            saveNotes(notes);
+            renderCalendar();
+            closeModal();
+        });
+
+        deleteNoteBtn.addEventListener('click', () => {
+            if (!activeDay) return;
+            delete notes[activeDay.id];
+            saveNotes(notes);
+            renderCalendar();
+            closeModal();
+        });
+
+        // Alternancia de Tema Claro / Oscuro
+        const themeToggle = document.getElementById('themeToggle');
+        const themeText = document.getElementById('themeText');
+
+        function updateThemeText() {
+            const isDark = document.documentElement.classList.contains('dark');
+            themeText.textContent = isDark ? 'Modo claro' : 'Modo oscuro';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            updateThemeText();
+        });
+
+        // Canvas de copos de nieve muy sutiles
+        function initSnow() {
+            const canvas = document.getElementById('snowCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            const flakesCount = Math.min(55, Math.floor(width / 28));
+            const flakes = Array.from({ length: flakesCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.2 + 0.8,
+                d: Math.random() * 0.5 + 0.25,
+                drift: Math.random() * 0.4 - 0.2,
+                opacity: Math.random() * 0.45 + 0.2
+            }));
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                const isDark = document.documentElement.classList.contains('dark');
+                for (let i = 0; i < flakes.length; i++) {
+                    const f = flakes[i];
+                    ctx.beginPath();
+                    ctx.fillStyle = isDark
+                        ? `rgba(226, 232, 240, ${f.opacity})`
+                        : `rgba(148, 163, 184, ${f.opacity * 0.7})`;
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    f.y += f.d;
+                    f.x += f.drift + Math.sin(f.y * 0.01) * 0.15;
+
+                    if (f.y > height + 5) {
+                        f.y = -5;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width + 5) f.x = -5;
+                    if (f.x < -5) f.x = width + 5;
+                }
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            draw();
+        }
+
+        // Inicialización al cargar la página
+        window.onload = function () {
+            updateThemeText();
+            renderCalendar();
+            initSnow();
+        };
+    </script>
+</body>
+</html>

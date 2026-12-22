@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Accesos Directos</title>
+    <!-- Tailwind CSS para utilidades y tipografía Inter -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animaciones suaves para la apertura y cierre del modal */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate-in {
+            animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-white w-screen h-screen overflow-hidden m-0 p-3 sm:p-5 box-border select-none">
+
+    <!-- Cuadrícula principal 2x2 ocupando toda la pantalla -->
+    <main class="w-full h-full grid grid-cols-1 sm:grid-cols-2 grid-rows-4 sm:grid-rows-2 gap-3 sm:gap-5">
+
+        <!-- 1. BANCOS -->
+        <button type="button" data-category="bancos"
+            class="category-card group relative flex flex-col items-center justify-center rounded-3xl bg-gradient-to-br from-[#004481] via-[#003366] to-[#001d3d] p-6 shadow-xl border border-blue-400/20 transition-all duration-300 ease-out hover:scale-[1.012] hover:brightness-110 hover:border-blue-300/40 hover:shadow-2xl hover:shadow-blue-900/50 active:scale-[0.98] overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-white/5 opacity-60 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="relative z-10 p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 mb-3 sm:mb-5 transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-105 shadow-inner">
+                <svg class="w-10 h-10 sm:w-16 sm:h-16 text-blue-100 drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="22" x2="21" y2="22"></line>
+                    <line x1="6" y1="18" x2="6" y2="11"></line>
+                    <line x1="10" y1="18" x2="10" y2="11"></line>
+                    <line x1="14" y1="18" x2="14" y2="11"></line>
+                    <line x1="18" y1="18" x2="18" y2="11"></line>
+                    <polygon points="12 2 20 7 4 7"></polygon>
+                </svg>
+            </div>
+            <h2 class="relative z-10 text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white drop-shadow-sm">Bancos</h2>
+            <span class="relative z-10 mt-2 sm:mt-3 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-black/25 border border-white/15 text-xs sm:text-sm font-medium text-blue-100/90 backdrop-blur-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-300"></span>
+                2 enlaces
+            </span>
+        </button>
+
+        <!-- 2. IES -->
+        <button type="button" data-category="ies"
+            class="category-card group relative flex flex-col items-center justify-center rounded-3xl bg-gradient-to-br from-emerald-600 via-emerald-800 to-teal-950 p-6 shadow-xl border border-emerald-400/20 transition-all duration-300 ease-out hover:scale-[1.012] hover:brightness-110 hover:border-emerald-300/40 hover:shadow-2xl hover:shadow-emerald-900/50 active:scale-[0.98] overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-white/5 opacity-60 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="relative z-10 p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 mb-3 sm:mb-5 transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-105 shadow-inner">
+                <svg class="w-10 h-10 sm:w-16 sm:h-16 text-emerald-100 drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+            </div>
+            <h2 class="relative z-10 text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white drop-shadow-sm">IES</h2>
+            <span class="relative z-10 mt-2 sm:mt-3 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-black/25 border border-white/15 text-xs sm:text-sm font-medium text-emerald-100/90 backdrop-blur-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+                3 enlaces
+            </span>
+        </button>
+
+        <!-- 3. REDES SOCIALES -->
+        <button type="button" data-category="redes"
+            class="category-card group relative flex flex-col items-center justify-center rounded-3xl bg-gradient-to-br from-rose-600 via-fuchsia-800 to-purple-950 p-6 shadow-xl border border-fuchsia-400/20 transition-all duration-300 ease-out hover:scale-[1.012] hover:brightness-110 hover:border-fuchsia-300/40 hover:shadow-2xl hover:shadow-fuchsia-900/50 active:scale-[0.98] overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-fuchsia-400">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-white/5 opacity-60 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="relative z-10 p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 mb-3 sm:mb-5 transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-105 shadow-inner">
+                <svg class="w-10 h-10 sm:w-16 sm:h-16 text-fuchsia-100 drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+            </div>
+            <h2 class="relative z-10 text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white drop-shadow-sm text-center">Redes Sociales</h2>
+            <span class="relative z-10 mt-2 sm:mt-3 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-black/25 border border-white/15 text-xs sm:text-sm font-medium text-fuchsia-100/90 backdrop-blur-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-pink-300"></span>
+                3 enlaces
+            </span>
+        </button>
+
+        <!-- 4. PERIÓDICOS -->
+        <button type="button" data-category="periodicos"
+            class="category-card group relative flex flex-col items-center justify-center rounded-3xl bg-gradient-to-br from-amber-600 via-stone-800 to-neutral-950 p-6 shadow-xl border border-amber-400/20 transition-all duration-300 ease-out hover:scale-[1.012] hover:brightness-110 hover:border-amber-300/40 hover:shadow-2xl hover:shadow-amber-900/40 active:scale-[0.98] overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-white/5 opacity-60 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="relative z-10 p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 mb-3 sm:mb-5 transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-105 shadow-inner">
+                <svg class="w-10 h-10 sm:w-16 sm:h-16 text-amber-100 drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path>
+                    <path d="M18 14h-8"></path>
+                    <path d="M15 18h-5"></path>
+                    <path d="M10 6h8v4h-8V6Z"></path>
+                </svg>
+            </div>
+            <h2 class="relative z-10 text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white drop-shadow-sm">Periódicos</h2>
+            <span class="relative z-10 mt-2 sm:mt-3 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-black/25 border border-white/15 text-xs sm:text-sm font-medium text-amber-100/90 backdrop-blur-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                2 enlaces
+            </span>
+        </button>
+
+    </main>
+
+    <!-- Modal / Panel expandido de enlaces -->
+    <div id="category-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-slate-950/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <!-- Contenedor del contenido del modal -->
+        <div id="modal-panel" class="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-3xl bg-slate-900/95 border border-white/15 shadow-2xl overflow-hidden modal-animate-in">
+            
+            <!-- Cabecera del modal -->
+            <header id="modal-header" class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-8 py-5 border-b border-white/10">
+                <div class="flex items-center gap-3.5">
+                    <div id="modal-icon-container" class="p-2.5 rounded-xl bg-white/10 border border-white/10 text-white"></div>
+                    <div>
+                        <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Categoría</h3>
+                        <p id="modal-subtitle" class="text-xs sm:text-sm text-slate-300/80">Selecciona un enlace para abrirlo en una nueva pestaña</p>
+                    </div>
+                </div>
+
+                <!-- Botones de acción en cabecera -->
+                <div class="flex items-center gap-2.5">
+                    <button type="button" id="open-all-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-semibold text-white transition-all active:scale-95 cursor-pointer">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                        Abrir todos
+                    </button>
+                    <button type="button" id="close-modal-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-xs sm:text-sm font-semibold text-white transition-all active:scale-95 cursor-pointer">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        Volver / Cerrar
+                    </button>
+                </div>
+            </header>
+
+            <!-- Cuerpo con las tarjetas de enlaces -->
+            <div id="modal-links" class="p-5 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-4 overflow-y-auto">
+                <!-- Generado dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Aviso discreto al usar "Abrir todos" -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-slate-800/95 border border-white/15 text-sm font-medium text-white shadow-xl backdrop-blur-sm"></div>
+
+    <script>
+        // Definición de categorías, estilos y enlaces exactos
+        const CATEGORIES = {
+            bancos: {
+                title: 'Bancos',
+                headerClass: 'bg-gradient-to-r from-[#004481] to-[#002244]',
+                icon: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"></line><line x1="6" y1="18" x2="6" y2="11"></line><line x1="10" y1="18" x2="10" y2="11"></line><line x1="14" y1="18" x2="14" y2="11"></line><line x1="18" y1="18" x2="18" y2="11"></line><polygon points="12 2 20 7 4 7"></polygon></svg>`,
+                links: [
+                    {
+                        name: 'BBVA',
+                        desc: 'Acceso banca online Nimbus',
+                        url: 'https://www.bbva.es/nimbus/signin.html',
+                        accent: 'from-blue-600/30 to-blue-900/40 border-blue-400/30 hover:border-blue-300/60',
+                        badge: 'Banca',
+                        icon: `<svg class="w-7 h-7 text-blue-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"></line><line x1="6" y1="18" x2="6" y2="11"></line><line x1="10" y1="18" x2="10" y2="11"></line><line x1="14" y1="18" x2="14" y2="11"></line><line x1="18" y1="18" x2="18" y2="11"></line><polygon points="12 2 20 7 4 7"></polygon></svg>`
+                    },
+                    {
+                        name: 'Unicaja (Univia)',
+                        desc: 'Banca digital Unicaja Banco',
+                        url: 'https://univia.unicajabanco.es/login?locale=es',
+                        accent: 'from-emerald-600/30 to-emerald-900/40 border-emerald-400/30 hover:border-emerald-300/60',
+                        badge: 'UniVía',
+                        icon: `<svg class="w-7 h-7 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>`
+                    }
+                ]
+            },
+            ies: {
+                title: 'IES',
+                headerClass: 'bg-gradient-to-r from-emerald-700 to-teal-900',
+                icon: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>`,
+                links: [
+                    {
+                        name: 'Gmail',
+                        desc: 'Bandeja de entrada de correo',
+                        url: 'https://mail.google.com/mail/u/0/#inbox',
+                        accent: 'from-red-600/25 to-rose-900/35 border-red-400/30 hover:border-red-300/60',
+                        badge: 'Correo',
+                        icon: `<svg class="w-7 h-7 text-red-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>`
+                    },
+                    {
+                        name: 'eScholarium',
+                        desc: 'Entorno virtual de aprendizaje LMS',
+                        url: 'https://escholarium.educarex.es/LMS/index.php?bd=escholarium',
+                        accent: 'from-sky-600/30 to-blue-900/40 border-sky-400/30 hover:border-sky-300/60',
+                        badge: 'Educarex',
+                        icon: `<svg class="w-7 h-7 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>`
+                    },
+                    {
+                        name: 'Rayuela',
+                        desc: 'Módulo de acceso Educarex',
+                        url: 'https://rayuela.educarex.es/modulo_acceso/',
+                        accent: 'from-emerald-600/30 to-green-900/40 border-emerald-400/30 hover:border-emerald-300/60',
+                        badge: 'Gestión',
+                        icon: `<svg class="w-7 h-7 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>`
+                    }
+                ]
+            },
+            redes: {
+                title: 'Redes Sociales',
+                headerClass: 'bg-gradient-to-r from-rose-700 via-fuchsia-800 to-purple-900',
+                icon: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>`,
+                links: [
+                    {
+                        name: 'YouTube Studio (Shorts)',
+                        desc: 'Gestión y listado de Shorts por fecha',
+                        url: 'https://studio.youtube.com/channel/UC7B9rZH1y6kuPQbJB4SNnBA/videos/short?filter=%5B%5D&sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D',
+                        accent: 'from-red-600/30 to-red-950/50 border-red-400/30 hover:border-red-300/60',
+                        badge: 'YouTube',
+                        icon: `<svg class="w-7 h-7 text-red-400" viewBox="0 0 24 24" fill="currentColor"><path d="M17.77 10.32l-1.2-.5L18 9.06c1.84-.96 2.53-3.23 1.56-5.06s-3.24-2.53-5.07-1.56L6 6.94c-1.29.68-2.07 2.04-2 3.49.07 1.42.93 2.67 2.22 3.25.03.01 1.2.5 1.2.5L6 14.93c-1.83.97-2.53 3.24-1.56 5.07.97 1.83 3.24 2.53 5.07 1.56l8.5-4.5c1.29-.68 2.06-2.04 1.99-3.49-.07-1.42-.94-2.68-2.23-3.25zM10 14.65v-5.3L15 12l-5 2.65z"/></svg>`
+                    },
+                    {
+                        name: 'YouTube Studio (Analytics)',
+                        desc: 'Estadísticas y rendimiento (4 semanas)',
+                        url: 'https://studio.youtube.com/channel/UC7B9rZH1y6kuPQbJB4SNnBA/analytics/tab-overview/period-default/explore?entity_type=CHANNEL&entity_id=UC7B9rZH1y6kuPQbJB4SNnBA&time_period=4_weeks&explore_type=LATEST_ACTIVITY',
+                        accent: 'from-rose-600/30 to-zinc-900/60 border-rose-400/30 hover:border-rose-300/60',
+                        badge: 'Analytics',
+                        icon: `<svg class="w-7 h-7 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>`
+                    },
+                    {
+                        name: 'TikTok Studio',
+                        desc: 'Panel de contenido y publicaciones',
+                        url: 'https://www.tiktok.com/tiktokstudio/content',
+                        accent: 'from-cyan-500/20 via-slate-900/60 to-pink-500/20 border-cyan-400/30 hover:border-pink-400/60',
+                        badge: 'TikTok',
+                        icon: `<svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor" style="filter: drop-shadow(-1.5px -1.5px 0px #25F4EE) drop-shadow(1.5px 1.5px 0px #FE2C55);"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`
+                    }
+                ]
+            },
+            periodicos: {
+                title: 'Periódicos',
+                headerClass: 'bg-gradient-to-r from-amber-700 via-stone-800 to-neutral-900',
+                icon: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>`,
+                links: [
+                    {
+                        name: 'El País',
+                        desc: 'Noticias, actualidad y opinión',
+                        url: 'https://elpais.com/',
+                        accent: 'from-sky-600/30 to-slate-900/60 border-sky-400/30 hover:border-sky-300/60',
+                        badge: 'Prensa',
+                        icon: `<svg class="w-7 h-7 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>`
+                    },
+                    {
+                        name: 'El Mundo',
+                        desc: 'Información y última hora',
+                        url: 'https://elmundo.com/',
+                        accent: 'from-amber-600/30 to-stone-900/60 border-amber-400/30 hover:border-amber-300/60',
+                        badge: 'Prensa',
+                        icon: `<svg class="w-7 h-7 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`
+                    }
+                ]
+            }
+        };
+
+        const modal = document.getElementById('category-modal');
+        const modalPanel = document.getElementById('modal-panel');
+        const modalHeader = document.getElementById('modal-header');
+        const modalIconContainer = document.getElementById('modal-icon-container');
+        const modalTitle = document.getElementById('modal-title');
+        const modalSubtitle = document.getElementById('modal-subtitle');
+        const modalLinks = document.getElementById('modal-links');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const openAllBtn = document.getElementById('open-all-btn');
+        const toast = document.getElementById('toast');
+
+        let activeCategoryKey = null;
+        let toastTimer = null;
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        function openCategoryModal(categoryKey) {
+            const data = CATEGORIES[categoryKey];
+            if (!data) return;
+
+            activeCategoryKey = categoryKey;
+
+            // Actualizar cabecera con el estilo de la categoría
+            modalHeader.className = `flex flex-wrap items-center justify-between gap-3 px-5 sm:px-8 py-5 border-b border-white/10 ${data.headerClass}`;
+            modalIconContainer.innerHTML = data.icon;
+            modalTitle.textContent = data.title;
+            modalSubtitle.textContent = `${data.links.length} enlaces disponibles · Se abren en nueva pestaña`;
+
+            // Renderizar tarjetas de enlaces
+            modalLinks.innerHTML = '';
+            data.links.forEach((link) => {
+                const card = document.createElement('a');
+                card.href = link.url;
+                card.target = '_blank';
+                card.rel = 'noopener noreferrer';
+                card.className = `group flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-br ${link.accent} border transition-all duration-200 hover:scale-[1.02] hover:shadow-xl active:scale-[0.98]`;
+                card.innerHTML = `
+                    <div class="shrink-0 p-3.5 rounded-xl bg-black/25 border border-white/10 transition-transform duration-200 group-hover:scale-105">
+                        ${link.icon}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                            <h4 class="text-lg font-bold text-white truncate">${link.name}</h4>
+                            <span class="px-2 py-0.5 rounded-md bg-white/10 text-[10px] font-semibold uppercase tracking-wider text-white/80">${link.badge}</span>
+                        </div>
+                        <p class="mt-0.5 text-sm text-slate-200/80 truncate">${link.desc}</p>
+                    </div>
+                    <svg class="w-5 h-5 shrink-0 text-white/60 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                `;
+                modalLinks.appendChild(card);
+            });
+
+            // Mostrar modal con animación
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            modalPanel.classList.remove('modal-animate-in');
+            void modalPanel.offsetWidth; // Reiniciar animación
+            modalPanel.classList.add('modal-animate-in');
+        }
+
+        function closeCategoryModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeCategoryKey = null;
+        }
+
+        // Eventos en los 4 rectángulos principales
+        document.querySelectorAll('.category-card').forEach((card) => {
+            card.addEventListener('click', () => {
+                openCategoryModal(card.dataset.category);
+            });
+        });
+
+        // Cerrar con botón
+        closeModalBtn.addEventListener('click', closeCategoryModal);
+
+        // Cerrar haciendo clic fuera del panel
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                closeCategoryModal();
+            }
+        });
+
+        // Cerrar con la tecla Escape
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeCategoryModal();
+            }
+        });
+
+        // Botón "Abrir todos"
+        openAllBtn.addEventListener('click', () => {
+            if (!activeCategoryKey || !CATEGORIES[activeCategoryKey]) return;
+            const links = CATEGORIES[activeCategoryKey].links;
+            links.forEach((link) => {
+                window.open(link.url, '_blank', 'noopener,noreferrer');
+            });
+            showToast(`Abriendo los ${links.length} enlaces de ${CATEGORIES[activeCategoryKey].title}...`);
+        });
+    </script>
+
+</body>
+</html>

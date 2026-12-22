@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Accesos Directos</title>
+    <!-- Tailwind CSS para utilidades y tipografía Inter -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-white w-screen h-screen overflow-hidden m-0 p-3 sm:p-4 box-border select-none">
+
+    <!-- Contenedor principal CSS Grid 3x3 que ocupa exactamente el 100% de la ventana -->
+    <main class="w-full h-full grid grid-cols-3 grid-rows-3 gap-3 sm:gap-4">
+
+        <!-- 1. BBVA -->
+        <a href="https://www.bbva.es/nimbus/signin.html" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="group relative flex flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-[#004481] to-[#002855] p-4 shadow-lg border border-white/10 transition-all duration-300 ease-out hover:scale-[1.015] hover:brightness-110 hover:shadow-2xl hover:shadow-blue-900/50 active:scale-[0.98] overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <svg class="w-10 h-10 sm:w-14 sm:h-14 mb-2 sm:mb-3 text-white transition-transform duration-300 group-hover:-translate-y-1 drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="22" x2="21" y2="22"></line>
+                <line x1="6" y1="18" x2="6" y2="11"></line>
+                <line x1="10" y1="18" x2="10" y2="11"></line>
+                <line x1="14" y1="18" x2="14" y2="11"></line>
+                <line x1="18" y1="18" x2="18" y2="11"></line>
+                <polygon points="12 2 20 7 4 7"></polygon>
+            </svg>
+            <h2 class="relative text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white text-center drop-shadow-sm">BBVA</h2>
+            <span class="relative mt-1 text-[10px] sm:text-xs font-medium text-blue-200/80 uppercase tracking-widest hidden sm:block">Banca Online</span>
+        </a>
+
+        <!-- 2. Unicaja -->
+        <a href="https://univia.unicajabanco.es/login?locale=es" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="group relative flex flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-900 p-4 shadow-lg border border-white/10 transition-all duration-300 ease-out hover:scale-[1.015] hover:brightness-110 hover:shadow-2xl hover:shadow-emerald-900/50 active:scale-[0.98] overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <svg class="w-10 h-10 sm:w-14 sm:h-14 mb-2 sm:mb-3 text-emerald-100 transition-transform duration-300 group-hover:-translate-y-1 drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+            <h2 class="relative text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white text-center drop-shadow-sm">Unicaja</h2>
+            <span class="relative mt-1 text-[10px] sm:text-xs font-medium text-emerald-200/80 uppercase tracking-widest hidden sm:block">UniVía</span>
+        </a>
+
+        <!-- 3. Gmail -->
+        <a href="https://mail.google.com/mail/u/0/#inbox" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="group relative flex flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-white via-rose-50 to-red-100 p-4 shadow-lg border border-red-200/60 transition-all duration-300 ease-out hover:scale-[1.015] hover:brightness-105 hover:shadow-2xl hover:shadow-red-500/30 active:scale-[0.98] overflow-hidden">
+            <svg class="w-10 h-10 sm:w-14 sm:h-14 mb-2 sm:mb-3 text-[#EA4335] transition-transform duration-300 group-hover:-translate-y-1 drop-shadow-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <h2 class="relative text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight text-slate-800 text-center">Gmail</h2>
+            <span class="relative mt-1 text-[10px] sm:text-xs font-semibold text-red-600/80 uppercase tracking-widest hidden sm:block">Bandeja de entrada</span>
+        </a>
+
+        <!-- 4. eScholarium -->
+        <a href="https://escholarium.educarex.es/LMS/index.php?bd=escholarium" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="group relative flex flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-blue-700 p-4 shadow-lg border border-white/15 transition-all duration-300 ease-out hover:scale-[1.015] hover:brightness-110 hover:shadow-2xl hover:shadow-sky-600/40 active:scale-[0.98] overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <svg class="w-10 h-10 sm:w-14 sm:h-14 mb-2 sm:mb-3 text-white transition-transform duration-300 group-hover:-translate-y-1 drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <h2 class="relative text-base sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white text-center drop-shadow-sm">eScholarium</h2>
+            <span class="relative mt-1 text-[10px] sm:text-xs font-medium text-sky-100/90 uppercase tracking-widest hidden sm:block">Educarex LMS</span>
+        </a>
+
+        <!-- 5. Rayuela -->
+        <a href="https://rayuela.educarex.es/modulo_acceso/" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="group relative flex flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-green-600 via-green-700 to-teal-800 p-4 shadow-lg border border-white/15 transition-all duration-300 ease-out hover:scale-[1.015] hover:brightness-110 hover:shadow-2xl hover:shadow-green-700/40 active:scale-[0.98] overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <svg class="w-10 h-10 sm:w-14 sm:h-14 mb-2 sm:mb-3 text-white transition-transform duration-300 group-hover:-translate-y-1 drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+            <h2 class="relative text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white text-center drop-shadow-sm">Rayuela</h2>
+            <span class="relative mt-1 text-[10px] sm:text-xs font-medium text-green-100/90 uppercase tracking-widest hidden sm:block">Plataforma Educativa</span>
+        </a>
+
+        <!-- 6. YouTube Shorts -->
+        <a href="https://studio.youtube.com/channel/UC7B9rZH1y6kuPQbJB4SNnBA/videos/short?filter=%5B%5D&sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="group relative flex flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF0000] to-[#990000] p-4 shadow-lg border border-white/15 transition-all duration-300 ease-out hover:scale-[1.015] hover:brightness-110 hover:shadow-2xl hover:shadow-red-600/50 active:scale-[0.98] overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <svg class="w-10 h-10 sm:w-14 sm:h-14 mb-2 sm:mb-3 text-white transition-transform duration-300 group-hover:-translate-y-1 drop-shadow-md" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.77 10.32l-1.2-.5L18 9.06c1.84-.96 2.53-3.23 1.56-5.06s-3.24-2.53-5.07-1.56L6 6.94c-1.29.68-2.07 2.04-2 3.49.07 1.42.93 2.67 2.22 3.25.03.01 1.2.5 1.2.5L6 14.93c-1.83.97-2.53 3.24-1.56 5.07.97 1.83 3.24 2.53 5.07 1.56l8.5-4.5c1.29-.68 2.06-2.04 1.99-3.49-.07-1.42-.94-2.68-2.23-3.25zM10 14.65v-5.3L15 12l-5 2.65z"/>
+            </svg>
+            <h2 class="relative text-base sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white text-center drop-shadow-sm">YouTube Shorts</h2>
+            <span class="relative mt-1 text-[10px] sm:text-xs font-medium text-red-100/90 uppercase tracking-widest hidden sm:block">Studio Content</span>
+        </a>
+
+        <!-- 7. YouTube Analytics -->
+        <a href="https://studio.youtube.com/channel/UC7B9rZH1y6kuPQbJB4SNnBA/analytics/tab-overview/period-default/explore?entity_type=CHANNEL&entity_id=UC7B9rZH1y6kuPQbJB4SNnBA&time_period=4_weeks&explore_type=LATEST_ACTIVITY" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="group relative flex flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-zinc-900 via-neutral-900 to-red-950 p-4 shadow-lg border border-red-500/30 transition-all duration-300 ease-out hover:scale-[1.015] hover:brightness-125 hover:border-red-500/60 hover:shadow-2xl hover:shadow-red-900/50 active:scale-[0.98] overflow-hidden">
+            <svg class="w-10 h-10 sm:w-14 sm:h-14 mb-2 sm:mb-3 text-red-500 transition-transform duration-300 group-hover:-translate-y-1 drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <h2 class="relative text-base sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white text-center drop-shadow-sm">YouTube Analytics</h2>
+            <span class="relative mt-1 text-[10px] sm:text-xs font-medium text-red-400/90 uppercase tracking-widest hidden sm:block">Estadísticas (4 semanas)</span>
+        </a>
+
+        <!-- 8. TikTok Studio -->
+        <a href="https://www.tiktok.com/tiktokstudio/content" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="group relative flex flex-col items-center justify-center rounded-2xl bg-black p-4 shadow-lg border border-white/15 transition-all duration-300 ease-out hover:scale-[1.015] hover:border-cyan-400/50 hover:shadow-[0_0_25px_rgba(37,244,238,0.25),0_0_25px_rgba(254,44,85,0.2)] active:scale-[0.98] overflow-hidden">
+            <!-- Acentos de brillo cian y magenta de TikTok -->
+            <div class="absolute -top-10 -left-10 w-28 h-28 bg-[#25F4EE]/20 rounded-full blur-2xl group-hover:bg-[#25F4EE]/35 transition-colors duration-300"></div>
+            <div class="absolute -bottom-10 -right-10 w-28 h-28 bg-[#FE2C55]/20 rounded-full blur-2xl group-hover:bg-[#FE2C55]/35 transition-colors duration-300"></div>
+            
+            <svg class="relative w-10 h-10 sm:w-14 sm:h-14 mb-2 sm:mb-3 text-white transition-transform duration-300 group-hover:-translate-y-1" viewBox="0 0 24 24" fill="currentColor" style="filter: drop-shadow(-2px -2px 0px #25F4EE) drop-shadow(2px 2px 0px #FE2C55);">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+            <h2 class="relative text-base sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white text-center">TikTok Studio</h2>
+            <span class="relative mt-1 text-[10px] sm:text-xs font-medium text-zinc-400 uppercase tracking-widest hidden sm:block">Gestión de Contenido</span>
+        </a>
+
+        <!-- 9. El País -->
+        <a href="https://elpais.com/" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="group relative flex flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-[#016CA2] to-[#003B5C] p-4 shadow-lg border border-white/15 transition-all duration-300 ease-out hover:scale-[1.015] hover:brightness-110 hover:shadow-2xl hover:shadow-sky-900/50 active:scale-[0.98] overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <svg class="w-10 h-10 sm:w-14 sm:h-14 mb-2 sm:mb-3 text-white transition-transform duration-300 group-hover:-translate-y-1 drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path>
+                <path d="M18 14h-8"></path>
+                <path d="M15 18h-5"></path>
+                <path d="M10 6h8v4h-8V6Z"></path>
+            </svg>
+            <h2 class="relative text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white text-center drop-shadow-sm font-serif">El País</h2>
+            <span class="relative mt-1 text-[10px] sm:text-xs font-medium text-sky-200/80 uppercase tracking-widest hidden sm:block">Noticias y Actualidad</span>
+        </a>
+
+    </main>
+
+</body>
+</html>
