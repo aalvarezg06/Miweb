@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Índice de calendarios y paneles disponibles en Miweb.">
+  <title>Miweb — Índice</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f3f6fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 3rem 1.25rem;
+      background: radial-gradient(circle at top right, #dceafe 0, transparent 34rem), #f3f6fb;
+    }
+
+    main { width: min(760px, 100%); margin: 0 auto; }
+
+    header { margin-bottom: 2rem; }
+
+    .eyebrow {
+      margin: 0 0 .5rem;
+      color: #4263a5;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 3.5rem); letter-spacing: -.05em; }
+    header p:last-child { margin: .75rem 0 0; color: #596579; font-size: 1.05rem; }
+    section + section { margin-top: 2rem; }
+    h2 { margin: 0 0 .85rem; font-size: 1.15rem; }
+
+    ul {
+      display: grid;
+      gap: .75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      display: block;
+      padding: 1rem 1.15rem;
+      border: 1px solid #dce3ee;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .9);
+      color: #244b91;
+      font-weight: 650;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(34, 55, 90, .04);
+      transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+
+    a:hover {
+      transform: translateY(-2px);
+      border-color: #9bb7e8;
+      box-shadow: 0 8px 22px rgba(34, 55, 90, .09);
+    }
+
+    a:focus-visible { outline: 3px solid #6b95df; outline-offset: 3px; }
+    a span { display: block; margin-top: .25rem; color: #68758a; font-size: .9rem; font-weight: 400; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Bienvenido/a</p>
+      <h1>Miweb</h1>
+      <p>Un índice rápido para acceder a los calendarios y paneles.</p>
+    </header>
+
+    <section aria-labelledby="calendarios">
+      <h2 id="calendarios">Calendarios</h2>
+      <ul>
+        <li><a href="calendario_primer_trimestre_2027.html">Calendario del primer trimestre de 2027<span>Organización del trimestre, de enero a marzo.</span></a></li>
+        <li><a href="calendario_invierno_y_navidad_2026_2027.html">Calendario de invierno y Navidad 2026–2027<span>Fechas de invierno y Navidad.</span></a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="paneles">
+      <h2 id="paneles">Paneles de accesos directos</h2>
+      <ul>
+        <li><a href="panel_de_accesos_directos_2x2.html">Panel de accesos directos 2×2<span>Diseño compacto con cuatro accesos.</span></a></li>
+        <li><a href="panel_de_accesos_directos_3x3.html">Panel de accesos directos 3×3<span>Diseño con espacio para nueve accesos.</span></a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
